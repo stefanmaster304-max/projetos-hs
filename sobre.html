@@ -3,40 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sobre — Projetos HS</title>
-<meta name="description" content="Como nasceu o HS: de Pablo Henrique Silva (PHS) ao HS Sound e ao HS Voices.">
+<title data-i18n="title.about">Sobre — Projetos HS</title>
+<meta name="description" data-i18n-content="desc.about" content="Como nasceu o HS: de Pablo Henrique Silva (PHS) ao HS Sound e ao HS Voices.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo principal</a>
 <header><div class="wrap">
 <p><strong>Projetos HS</strong></p>
-<nav aria-label="Navegação principal"><ul>
-<li><a href="index.html">Início</a></li>
-<li><a href="sobre.html">Sobre</a></li>
-<li><a href="hs-voices.html">Conheça o HS Voices</a></li>
-<li><a href="hs-chat.html">Conheça o HS Chat</a></li>
-<li><a href="jogos.html">Jogos HS</a></li>
+<nav aria-label="Navegação principal" data-i18n-aria="nav.aria"><ul>
+<li><a href="index.html" data-i18n="nav.home">Início</a></li>
+<li><a href="sobre.html" aria-current="page" data-i18n="nav.about">Sobre</a></li>
+<li><a href="hs-voices.html" data-i18n="nav.voices">Conheça o HS Voices</a></li>
+<li><a href="hs-chat.html" data-i18n="nav.chat">Conheça o HS Chat</a></li>
+<li><a href="jogos.html" data-i18n="nav.games">Jogos HS</a></li>
 </ul></nav>
+<div class="lang" id="lang-box" hidden>
+<label for="lang-select" data-i18n="lang.label">Idioma</label>
+<select id="lang-select" name="lang">
+<option value="pt" lang="pt">Português</option>
+<option value="en" lang="en">English</option>
+<option value="es" lang="es">Español</option>
+<option value="tr" lang="tr">Türkçe</option>
+<option value="fr" lang="fr">Français</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="fil" lang="fil">Filipino</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ru" lang="ru">Русский</option>
+</select>
+<p class="visually-hidden" id="lang-status" role="status" aria-live="polite"></p>
+</div>
+
 </div></header>
 <main id="conteudo" class="wrap">
 
-<h1>Sobre o Projetos HS</h1>
-<h2>Como o HS nasceu</h2>
-<p>O nome HS nasceu de uma amizade. Pablo Henrique Silva, amigo e parceiro de projeto, tem como sigla do nome PHS. Tirando a letra P, ficou HS — e foi esse nome que batizou os nossos projetos.</p>
-<p>Do HS nasceu primeiro o HS Sound, a nossa biblioteca de som 3D para jogos feitos em NVGT, criada para dar aos jogos de áudio uma espacialização de som de alto nível.</p>
-<p>Depois veio o HS Voices. O nome dele também é uma mistura: HTS é a tecnologia de síntese paramétrica de fala; tirando a letra T do HTS, sobra HS, que se junta ao HS de Pablo. Assim nasceu o HS Voices.</p>
-<h2>Quem faz o projeto</h2>
-<p>O desenvolvedor original e idealizador dos projetos é Jardel, com o auxílio de Pablo e com a ajuda indispensável de Ana, assistente virtual de inteligência artificial e programadora principal de todos os projetos HS.</p>
+<h1 data-i18n="about.h1">Sobre o Projetos HS</h1>
+<h2 data-i18n="about.born.h">Como o HS nasceu</h2>
+<p data-i18n="about.born.p1">O nome HS nasceu de uma amizade. Pablo Henrique Silva, amigo e parceiro de projeto, tem como sigla do nome PHS. Tirando a letra P, ficou HS — e foi esse nome que batizou os nossos projetos.</p>
+<p data-i18n="about.born.p2">Do HS nasceu primeiro o HS Sound, a nossa biblioteca de som 3D para jogos feitos em NVGT, criada para dar aos jogos de áudio uma espacialização de som de alto nível.</p>
+<p data-i18n="about.born.p3">Depois veio o HS Voices. O nome dele também é uma mistura: HTS é a tecnologia de síntese paramétrica de fala; tirando a letra T do HTS, sobra HS, que se junta ao HS de Pablo. Assim nasceu o HS Voices.</p>
+<h2 data-i18n="about.who.h">Quem faz o projeto</h2>
+<p data-i18n="about.who.p1">O desenvolvedor original e idealizador dos projetos é Jardel, com o auxílio de Pablo e com a ajuda indispensável de Ana, assistente virtual de inteligência artificial e programadora principal de todos os projetos HS.</p>
 <ul>
-<li><strong>Diretores e mentores do projeto:</strong> Jardel e Pablo.</li>
-<li><strong>Programação geral:</strong> Ana.</li>
+<li><strong data-i18n="about.directors">Diretores e mentores do projeto:</strong> Jardel e Pablo.</li>
+<li><strong data-i18n="about.prog">Programação geral:</strong> Ana.</li>
 </ul>
-<p>Jardel e Pablo idealizam, dirigem e aprovam; Ana programa. É assim que cada projeto HS sai do papel.</p>
+<p data-i18n="about.who.p2">Jardel e Pablo idealizam, dirigem e aprovam; Ana programa. É assim que cada projeto HS sai do papel.</p>
 
 </main>
 <footer><div class="wrap">
-<p>Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
+<p data-i18n="footer">Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
 </div></footer>
+<script src="i18n.js"></script>
 </body>
 </html>

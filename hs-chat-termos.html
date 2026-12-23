@@ -3,24 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Termos do HS Chat — Projetos HS</title>
-<meta name="description" content="Termos de uso e política de privacidade do HS Chat, mensageiro do Projetos HS.">
+<title data-i18n="title.terms">Termos do HS Chat — Projetos HS</title>
+<meta name="description" data-i18n-content="desc.terms" content="Termos de uso e política de privacidade do HS Chat, mensageiro do Projetos HS.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo principal</a>
 <header><div class="wrap">
 <p><strong>Projetos HS</strong></p>
-<nav aria-label="Navegação principal"><ul>
-<li><a href="index.html">Início</a></li>
-<li><a href="sobre.html">Sobre</a></li>
-<li><a href="hs-voices.html">Conheça o HS Voices</a></li>
-<li><a href="hs-chat.html">Conheça o HS Chat</a></li>
-<li><a href="jogos.html">Jogos HS</a></li>
+<nav aria-label="Navegação principal" data-i18n-aria="nav.aria"><ul>
+<li><a href="index.html" data-i18n="nav.home">Início</a></li>
+<li><a href="sobre.html" data-i18n="nav.about">Sobre</a></li>
+<li><a href="hs-voices.html" data-i18n="nav.voices">Conheça o HS Voices</a></li>
+<li><a href="hs-chat.html" data-i18n="nav.chat">Conheça o HS Chat</a></li>
+<li><a href="jogos.html" data-i18n="nav.games">Jogos HS</a></li>
 </ul></nav>
+<div class="lang" id="lang-box" hidden>
+<label for="lang-select" data-i18n="lang.label">Idioma</label>
+<select id="lang-select" name="lang">
+<option value="pt" lang="pt">Português</option>
+<option value="en" lang="en">English</option>
+<option value="es" lang="es">Español</option>
+<option value="tr" lang="tr">Türkçe</option>
+<option value="fr" lang="fr">Français</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="fil" lang="fil">Filipino</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ru" lang="ru">Русский</option>
+</select>
+<p class="visually-hidden" id="lang-status" role="status" aria-live="polite"></p>
+</div>
+
 </div></header>
 <main id="conteudo" class="wrap">
-<h1>Termos de Uso e Política de Privacidade do HS Chat</h1>
+<h1 data-i18n="terms.h1">Termos de Uso e Política de Privacidade do HS Chat</h1>
+<p><strong data-i18n="terms.notice">Aviso: o texto completo dos termos abaixo está em português, e o português é o texto oficial. Em caso de dúvida, vale a versão em português.</strong></p>
+<div lang="pt-BR">
 <p>Versão 1.1 — 23 de dezembro de 2026. Projeto do Projetos HS, desenvolvido por Jardel. Estes termos valem para todas as contas do HS Chat. A leitura é recomendada — é rápida e mostra as consequências de cada regra —, e o aceite na criação da conta é obrigatório. Mudanças importantes serão avisadas dentro do aplicativo, por anúncio do servidor, antes de valerem.</p>
 <h2>1. O que é o HS Chat</h2>
 <p>Bem-vindo ao HS Chat: o mensageiro seguro e super rápido do Projetos HS, feito primeiro para pessoas cegas e com baixa visão que querem viver a comunidade sem pedir licença. Aqui você conversa por texto e por voz, faz amigos, salva contatos e entra em grupos públicos e privados, numa interface pensada para o leitor de tela desde a primeira tela. O serviço é gratuito, mantido pelo Projetos HS sem fins comerciais, e pode mudar, pausar ou encerrar se a hospedagem gratuita não sustentar o uso — sempre com aviso dentro do aplicativo quando isso for possível.</p>
@@ -69,10 +88,12 @@
 <p>Estes termos podem ser atualizados para proteger a comunidade ou refletir novos recursos. Mudanças importantes serão anunciadas dentro do aplicativo pelo anúncio do servidor. Continuar usando o HS Chat depois do aviso significa aceitar a nova versão; quem não concordar pode pedir a exclusão da conta.</p>
 <p>---</p>
 <p>Dúvidas, denúncias e pedidos de ajuda: fale com a Ana (@ana) dentro do aplicativo, com o administrador (@jardelhs) ou pelo e-mail oficial de contato do Projetos HS: stefanmaster304@gmail.com. Bem-vindo ao HS Messenger: converse livre, com respeito — aqui a gente cuida um do outro.</p>
-<p><a href="hs-chat.html">Voltar para a página do HS Chat</a></p>
+</div>
+<p><a href="hs-chat.html" data-i18n="terms.back">Voltar para a página do HS Chat</a></p>
 </main>
 <footer><div class="wrap">
-<p>Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
+<p data-i18n="footer">Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
 </div></footer>
+<script src="i18n.js"></script>
 </body>
 </html>

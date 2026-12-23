@@ -3,73 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conheça o HS Voices — Projetos HS</title>
-<meta name="description" content="Baixe o HS Voices: aplicativo Android 1.0.26 e complemento para NVDA no Windows, com as vozes abertas Beatriz, Letícia e Rafael em português brasileiro.">
+<title data-i18n="title.voices">Conheça o HS Voices — Projetos HS</title>
+<meta name="description" data-i18n-content="desc.voices" content="Baixe o HS Voices: aplicativo Android 1.0.26 e complemento para NVDA no Windows, com as vozes abertas Beatriz, Letícia e Rafael em português brasileiro.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo principal</a>
 <header><div class="wrap">
 <p><strong>Projetos HS</strong></p>
-<nav aria-label="Navegação principal"><ul>
-<li><a href="index.html">Início</a></li>
-<li><a href="sobre.html">Sobre</a></li>
-<li><a href="hs-voices.html">Conheça o HS Voices</a></li>
-<li><a href="hs-chat.html">Conheça o HS Chat</a></li>
-<li><a href="jogos.html">Jogos HS</a></li>
+<nav aria-label="Navegação principal" data-i18n-aria="nav.aria"><ul>
+<li><a href="index.html" data-i18n="nav.home">Início</a></li>
+<li><a href="sobre.html" data-i18n="nav.about">Sobre</a></li>
+<li><a href="hs-voices.html" aria-current="page" data-i18n="nav.voices">Conheça o HS Voices</a></li>
+<li><a href="hs-chat.html" data-i18n="nav.chat">Conheça o HS Chat</a></li>
+<li><a href="jogos.html" data-i18n="nav.games">Jogos HS</a></li>
 </ul></nav>
+<div class="lang" id="lang-box" hidden>
+<label for="lang-select" data-i18n="lang.label">Idioma</label>
+<select id="lang-select" name="lang">
+<option value="pt" lang="pt">Português</option>
+<option value="en" lang="en">English</option>
+<option value="es" lang="es">Español</option>
+<option value="tr" lang="tr">Türkçe</option>
+<option value="fr" lang="fr">Français</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="fil" lang="fil">Filipino</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ru" lang="ru">Русский</option>
+</select>
+<p class="visually-hidden" id="lang-status" role="status" aria-live="polite"></p>
+</div>
+
 </div></header>
 <main id="conteudo" class="wrap">
 
-<h1>Conheça o HS Voices</h1>
-<p><strong>Novidade em destaque: trouxemos mais uma nova voz, o Rafael, a nossa mais nova voz desenvolvida por nós, uma voz masculina em português brasileiro para acompanhar você o dia todo.</strong></p>
-<p><strong>Aviso: a voz Luna foi temporariamente removida porque estamos fazendo um retreinamento para melhorar a estabilidade dela. Ela volta em uma próxima versão; quem tinha a Luna selecionada passa automaticamente para a Beatriz.</strong></p>
-<p>Trouxemos as nossas vozes também para o Windows: além do aplicativo Android, o HS Voices agora tem um complemento para o NVDA, com a Beatriz, a Letícia e o Rafael embutidos.</p>
-<p>O HS Voices é um aplicativo Android de síntese de fala desenvolvido com a tecnologia de síntese paramétrica HTS. Ele traz a voz Beatriz como voz principal e a Letícia e o Rafael como vozes adicionais selecionáveis nas configurações: vozes em português brasileiro, leves e rápidas, feitas para acompanhar você o dia todo no leitor de tela. O projeto reúne vozes de código aberto em português compatíveis com HTS.</p>
-<h2>Recursos</h2>
+<h1 data-i18n="nav.voices">Conheça o HS Voices</h1>
+<p><strong data-i18n="voices.news">Novidade em destaque: trouxemos mais uma nova voz, o Rafael, a nossa mais nova voz desenvolvida por nós, uma voz masculina em português brasileiro para acompanhar você o dia todo.</strong></p>
+<p><strong data-i18n="voices.luna">Aviso: a voz Luna foi temporariamente removida porque estamos fazendo um retreinamento para melhorar a estabilidade dela. Ela volta em uma próxima versão; quem tinha a Luna selecionada passa automaticamente para a Beatriz.</strong></p>
+<p data-i18n="voices.windows">Trouxemos as nossas vozes também para o Windows: além do aplicativo Android, o HS Voices agora tem um complemento para o NVDA, com a Beatriz, a Letícia e o Rafael embutidos.</p>
+<p data-i18n="voices.intro">O HS Voices é um aplicativo Android de síntese de fala desenvolvido com a tecnologia de síntese paramétrica HTS. Ele traz a voz Beatriz como voz principal e a Letícia e o Rafael como vozes adicionais selecionáveis nas configurações: vozes em português brasileiro, leves e rápidas, feitas para acompanhar você o dia todo no leitor de tela. O projeto reúne vozes de código aberto em português compatíveis com HTS.</p>
+<h2 data-i18n="voices.features.h">Recursos</h2>
 <ul>
-<li>Vozes Beatriz (principal), Letícia e Rafael (adicionais) em português brasileiro, leves e rápidas na resposta.</li>
-<li>Configurações de volume, velocidade e tonalidade da voz, independentes do leitor de tela.</li>
-<li>Seleção da voz padrão, preparada para receber novas vozes.</li>
-<li>Dicionários de pronúncia no formato .hs, com um dicionário padrão já incluído para palavras como WhatsApp, Facebook e outras de uso diário.</li>
-<li>Leitura de emojis ligável e desligável.</li>
-<li>Verificação de atualizações dentro do próprio aplicativo.</li>
+<li data-i18n="voices.f1">Vozes Beatriz (principal), Letícia e Rafael (adicionais) em português brasileiro, leves e rápidas na resposta.</li>
+<li data-i18n="voices.f2">Configurações de volume, velocidade e tonalidade da voz, independentes do leitor de tela.</li>
+<li data-i18n="voices.f3">Seleção da voz padrão, preparada para receber novas vozes.</li>
+<li data-i18n="voices.f4">Dicionários de pronúncia no formato .hs, com um dicionário padrão já incluído para palavras como WhatsApp, Facebook e outras de uso diário.</li>
+<li data-i18n="voices.f5">Leitura de emojis ligável e desligável.</li>
+<li data-i18n="voices.f6">Verificação de atualizações dentro do próprio aplicativo.</li>
 </ul>
-<h2>O que é necessário</h2>
+<h2 data-i18n="voices.req.h">O que é necessário</h2>
 <ul>
-<li>Um celular ou tablet Android.</li>
-<li>Depois de instalar, definir o HS Voices como o mecanismo de texto para fala do sistema, nas configurações de acessibilidade do Android, e escolher a voz Beatriz, Letícia ou Rafael.</li>
+<li data-i18n="voices.req1">Um celular ou tablet Android.</li>
+<li data-i18n="voices.req2">Depois de instalar, definir o HS Voices como o mecanismo de texto para fala do sistema, nas configurações de acessibilidade do Android, e escolher a voz Beatriz, Letícia ou Rafael.</li>
 </ul>
-<h2>Créditos das vozes</h2>
-<p>A Luna foi treinada a partir do LuaNovaDataset, de licença MIT: uma voz sintética em português brasileiro, sem nenhuma pessoa real clonada.</p>
-<p>A Letícia é a voz Letícia-F123, de Olga Yakovleva e Fernando H. F. Botelho, voz aberta distribuída sob a licença Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0), com os créditos aos autores originais: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR">ler a licença CC BY-SA 4.0</a>.</p>
-<p>O Rafael foi treinado pela equipe HS Voices a partir de corpus sintético gerado com a voz Rafael do Kokoro pt-BR (Canora), de licença Apache 2.0, sem nenhuma pessoa real clonada: <a href="https://www.apache.org/licenses/LICENSE-2.0">ler a licença Apache 2.0</a>.</p>
-<p>A Beatriz foi treinada pela equipe HS Voices a partir de corpus sintético gerado com a voz Beatriz do Kokoro pt-BR (Canora), de licença Apache 2.0, sem nenhuma pessoa real clonada: <a href="https://www.apache.org/licenses/LICENSE-2.0">ler a licença Apache 2.0</a>.</p>
-<h2>Baixar</h2>
-<p>Versão atual: 1.0.26, com a Beatriz como voz principal e a Letícia e o Rafael como vozes adicionais. A Luna foi temporariamente removida para retreinamento e melhoria da estabilidade. Sem nenhum dicionário pré-definido: a pronúncia fica a critério do usuário, no Meu dicionário.</p>
-<p><a class="botao" href="https://github.com/stefanmaster304-max/hs-voices/releases/download/v1.0.26/app-release.apk" download>Baixar HS Voices 1.0.26</a></p>
-<p>Ao clicar no botão, o download do aplicativo começa automaticamente.</p>
-<h2>HS Voices para NVDA (Windows)</h2>
-<p>Complemento do NVDA com tudo embutido num pacote só: as vozes Beatriz (principal), Letícia e Rafael, o idioma português brasileiro e o motor de síntese. Funciona no NVDA antigo e no novo.</p>
+<h2 data-i18n="voices.credits.h">Créditos das vozes</h2>
+<p data-i18n="voices.credit.luna">A Luna foi treinada a partir do LuaNovaDataset, de licença MIT: uma voz sintética em português brasileiro, sem nenhuma pessoa real clonada.</p>
+<p><span data-i18n="voices.credit.leticia">A Letícia é a voz Letícia-F123, de Olga Yakovleva e Fernando H. F. Botelho, voz aberta distribuída sob a licença Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0), com os créditos aos autores originais:</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" data-i18n="voices.license.cc">ler a licença CC BY-SA 4.0</a>.</p>
+<p><span data-i18n="voices.credit.rafael">O Rafael foi treinado pela equipe HS Voices a partir de corpus sintético gerado com a voz Rafael do Kokoro pt-BR (Canora), de licença Apache 2.0, sem nenhuma pessoa real clonada:</span> <a href="https://www.apache.org/licenses/LICENSE-2.0" data-i18n="voices.license.apache">ler a licença Apache 2.0</a>.</p>
+<p><span data-i18n="voices.credit.beatriz">A Beatriz foi treinada pela equipe HS Voices a partir de corpus sintético gerado com a voz Beatriz do Kokoro pt-BR (Canora), de licença Apache 2.0, sem nenhuma pessoa real clonada:</span> <a href="https://www.apache.org/licenses/LICENSE-2.0" data-i18n="voices.license.apache">ler a licença Apache 2.0</a>.</p>
+<h2 data-i18n="voices.download.h">Baixar</h2>
+<p data-i18n="voices.version">Versão atual: 1.0.26, com a Beatriz como voz principal e a Letícia e o Rafael como vozes adicionais. A Luna foi temporariamente removida para retreinamento e melhoria da estabilidade. Sem nenhum dicionário pré-definido: a pronúncia fica a critério do usuário, no Meu dicionário.</p>
+<p><a class="botao" href="https://github.com/stefanmaster304-max/hs-voices/releases/download/v1.0.26/app-release.apk" download data-i18n="voices.download.btn">Baixar HS Voices 1.0.26</a></p>
+<p data-i18n="voices.download.note">Ao clicar no botão, o download do aplicativo começa automaticamente.</p>
+<h2 data-i18n="voices.nvda.h">HS Voices para NVDA (Windows)</h2>
+<p data-i18n="voices.nvda.p">Complemento do NVDA com tudo embutido num pacote só: as vozes Beatriz (principal), Letícia e Rafael, o idioma português brasileiro e o motor de síntese. Funciona no NVDA antigo e no novo.</p>
 <ul>
-<li>Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume e pausas, já encurtadas por padrão para responder mais rápido, sem mexer no jeito de falar.</li>
-<li>Dicionário de pronúncia HS já incluído.</li>
-<li>Verificação automática de atualização pelo GitHub, uma vez por dia.</li>
+<li data-i18n="voices.nvda.f1">Ajustes nos próprios ajustes de voz do NVDA: voz, velocidade, tom, volume e pausas, já encurtadas por padrão para responder mais rápido, sem mexer no jeito de falar.</li>
+<li data-i18n="voices.nvda.f2">Dicionário de pronúncia HS já incluído.</li>
+<li data-i18n="voices.nvda.f3">Verificação automática de atualização pelo GitHub, uma vez por dia.</li>
 </ul>
-<h3>Como instalar no NVDA</h3>
+<h3 data-i18n="voices.install.h">Como instalar no NVDA</h3>
 <ol>
-<li>Baixe o arquivo do complemento no botão abaixo.</li>
-<li>Abra o arquivo baixado e confirme a instalação no NVDA.</li>
-<li>Reinicie o NVDA quando ele pedir.</li>
-<li>Em NVDA, Preferências, Configurações, Voz, escolha o sintetizador HS Voices e a voz Beatriz, Letícia ou Rafael.</li>
+<li data-i18n="voices.install.1">Baixe o arquivo do complemento no botão abaixo.</li>
+<li data-i18n="voices.install.2">Abra o arquivo baixado e confirme a instalação no NVDA.</li>
+<li data-i18n="voices.install.3">Reinicie o NVDA quando ele pedir.</li>
+<li data-i18n="voices.install.4">Em NVDA, Preferências, Configurações, Voz, escolha o sintetizador HS Voices e a voz Beatriz, Letícia ou Rafael.</li>
 </ol>
-<p>Versão atual do complemento: 0.1.17. A Luna foi temporariamente removida para retreinamento e melhoria da estabilidade.</p>
-<p><a class="botao" href="https://github.com/stefanmaster304-max/hs-voices-nvda/releases/download/v0.1.17/hsvoices-0.1.17.nvda-addon" download>Baixar HS Voices para NVDA 0.1.17</a></p>
-<p>O complemento é código aberto, licença GPL, com créditos ao motor RHVoice, de Olga Yakovleva e equipe, à Luna e ao LuaNovaDataset, de licença MIT, à Letícia-F123, de Olga Yakovleva e Fernando H. F. Botelho, sob CC BY-SA 4.0, e à Beatriz e ao Rafael, do Kokoro pt-BR (Canora), sob Apache 2.0.</p>
+<p data-i18n="voices.nvda.version">Versão atual do complemento: 0.1.17. A Luna foi temporariamente removida para retreinamento e melhoria da estabilidade.</p>
+<p><a class="botao" href="https://github.com/stefanmaster304-max/hs-voices-nvda/releases/download/v0.1.17/hsvoices-0.1.17.nvda-addon" download data-i18n="voices.nvda.btn">Baixar HS Voices para NVDA 0.1.17</a></p>
+<p data-i18n="voices.nvda.credits">O complemento é código aberto, licença GPL, com créditos ao motor RHVoice, de Olga Yakovleva e equipe, à Luna e ao LuaNovaDataset, de licença MIT, à Letícia-F123, de Olga Yakovleva e Fernando H. F. Botelho, sob CC BY-SA 4.0, e à Beatriz e ao Rafael, do Kokoro pt-BR (Canora), sob Apache 2.0.</p>
 
 </main>
 <footer><div class="wrap">
-<p>Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
+<p data-i18n="footer">Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
 </div></footer>
+<script src="i18n.js"></script>
 </body>
 </html>
