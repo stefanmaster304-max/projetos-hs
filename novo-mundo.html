@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" data-i18n-content="desc.nw" content="Novo Mundo (New World): jogo online de sobrevivência em áudio dos Projetos HS, feito para jogadores cegos. Explore, colete, crie, construa e converse por voz de proximidade em um mundo que se percebe pelo som." />
+<link rel="icon" href="data:," />
+<title data-i18n="title.nw">Novo Mundo — Projetos HS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef3ee; --surface:#ffffff; --surface-2:#e2ece4;
+    --ink:#14231b; --muted:#43564a; --line:#c3d2c6;
+    --accent:#0d6e5f; --accent-ink:#ffffff; --amber:#b96a00; --amber-soft:#fbeed3;
+    --hero-ink:#ffffff;
+    --radius:18px;
+    --font-body:"Atkinson Hyperlegible", system-ui, sans-serif;
+    --font-display:"Bricolage Grotesque", var(--font-body);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a140f; --surface:#122019; --surface-2:#1a2c21;
+      --ink:#e8f2ea; --muted:#a9bfae; --line:#2b4234;
+      --accent:#2fbf9f; --accent-ink:#06231b; --amber:#f2b04e; --amber-soft:#33270f;
+    }
+  }
+  body.contraste{
+    --bg:#000000; --surface:#0d0d0d; --surface-2:#1a1a1a;
+    --ink:#ffffff; --muted:#e8e8e8; --line:#8a8a8a;
+    --accent:#ffd60a; --accent-ink:#000000; --amber:#ffd60a; --amber-soft:#222200;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font-body); font-size:1.125rem; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  body.texto-maior{font-size:1.3rem}
+  button, summary, input{font:inherit}
+  button{min-height:44px; cursor:pointer}
+  a{color:var(--accent); text-underline-offset:3px}
+  a:hover{text-decoration-thickness:3px}
+  :focus-visible{outline:4px solid var(--amber); outline-offset:3px; border-radius:6px}
+  .skip{
+    position:absolute; left:1rem; top:-100px; z-index:50;
+    background:var(--accent); color:var(--accent-ink); font-weight:700;
+    padding:.8rem 1.2rem; border-radius:0 0 12px 12px;
+  }
+  .skip:focus{top:0}
+  .wrap{max-width:68rem; margin:0 auto; padding:0 1.25rem}
+
+  /* ---------- navegação ---------- */
+  .topo{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .topo .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; padding-top:.55rem; padding-bottom:.55rem}
+  @media (max-width:760px){ .topo{position:static} }
+  .marca{font-family:var(--font-display); font-weight:800; font-size:1.25rem; color:var(--ink); text-decoration:none; margin-right:auto; padding:.45rem 0}
+  .marca span{color:var(--accent)}
+  .topo nav{display:flex; flex-wrap:wrap; gap:.15rem}
+  .topo nav a{color:var(--ink); text-decoration:none; padding:.6rem .7rem; border-radius:10px; font-size:1rem}
+  .topo nav a:hover{background:var(--surface-2)}
+  .ajustes{display:flex; gap:.5rem}
+  .ajustes button{
+    background:var(--surface); color:var(--ink); border:2px solid var(--line);
+    border-radius:999px; padding:.45rem 1rem; font-size:.95rem; font-weight:700;
+  }
+  .ajustes button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; isolation:isolate; color:var(--hero-ink)}
+  .hero img.fundo{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+  }
+  @media (max-width:760px){ .hero img.fundo{object-position:30% center} }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(4,20,14,.30) 0%, rgba(4,20,14,.38) 45%, rgba(4,20,14,.85) 100%);
+  }
+  .hero .wrap{padding-top:clamp(7rem,22vw,13rem); padding-bottom:3.2rem}
+  .hero .ingles{font-size:1.05rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin:0 0 .4rem; color:#ffe3ae}
+  .hero h1{
+    font-family:var(--font-display); font-weight:800; line-height:1.02;
+    font-size:clamp(3rem,10vw,5.6rem); margin:0 0 1rem; max-width:12ch;
+    text-shadow:0 2px 24px rgba(0,0,0,.45);
+  }
+  .hero .chamada{font-size:clamp(1.2rem,3.4vw,1.5rem); line-height:1.5; max-width:36rem; margin:0 0 1.8rem}
+  .acoes{display:flex; flex-wrap:wrap; gap:.8rem}
+  .botao{
+    display:inline-flex; align-items:center; min-height:52px;
+    padding:.8rem 1.5rem; border-radius:999px; font-weight:700; text-decoration:none;
+    background:var(--amber); color:#241300; border:2px solid transparent;
+  }
+  body.contraste .botao{background:#ffd60a; color:#000}
+  .botao.secundario{background:rgba(6,26,18,.55); color:#fff; border-color:rgba(255,255,255,.75)}
+  .selos{list-style:none; display:flex; flex-wrap:wrap; gap:.55rem; padding:0; margin:2rem 0 0}
+  .selos li{
+    background:rgba(6,26,18,.62); border:1px solid rgba(255,255,255,.45);
+    border-radius:999px; padding:.35rem 1rem; font-size:.98rem; font-weight:700;
+  }
+
+  /* ---------- seções ---------- */
+  section{padding:3.4rem 0 0}
+  h2{font-family:var(--font-display); font-weight:800; font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.15; margin:0 0 .8rem}
+  h3{font-family:var(--font-display); font-size:1.35rem; margin:0 0 .4rem}
+  .intro{color:var(--muted); max-width:44rem; margin:0 0 1.8rem; font-size:1.15rem}
+  p{max-width:46rem}
+
+  .passos{list-style:none; counter-reset:passo; padding:0; margin:0; display:grid; gap:1rem}
+  @media (min-width:760px){ .passos{grid-template-columns:1fr 1fr} }
+  .passos li{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.4rem 1.5rem 1.4rem 4.6rem; position:relative;
+  }
+  .passos li::before{
+    counter-increment:passo; content:counter(passo);
+    position:absolute; left:1.3rem; top:1.25rem;
+    width:2.4rem; height:2.4rem; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--accent); color:var(--accent-ink);
+    font-family:var(--font-display); font-weight:800; font-size:1.2rem;
+  }
+  .passos p{margin:0; color:var(--muted)}
+
+  /* ---------- mensagem da equipe ---------- */
+  .mensagem{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:calc(var(--radius) + 6px); padding:clamp(1.5rem,4vw,2.4rem);
+  }
+  .mensagem p{margin:0 0 1.1rem; color:var(--muted); max-width:48rem}
+  .mensagem p:last-child{margin-bottom:0}
+  .mensagem strong{color:var(--ink)}
+  .mensagem .votos{
+    border-top:1px solid var(--line); padding-top:1.2rem;
+    color:var(--ink); font-size:1.15rem;
+  }
+
+  /* ---------- demonstração sonora ---------- */
+  .demo{
+    background:var(--surface); border:1px solid var(--line); border-radius:calc(var(--radius) + 6px);
+    padding:1.6rem; margin-top:.5rem;
+  }
+  .demo p{color:var(--muted)}
+  .bussola{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem;
+    max-width:34rem; margin:1.4rem auto;
+  }
+  .bussola button, .ambientes button{
+    background:var(--surface-2); color:var(--ink);
+    border:2px solid var(--line); border-radius:14px;
+    padding:.9rem .6rem; font-weight:700; line-height:1.35;
+  }
+  .bussola button:hover, .ambientes button:hover{border-color:var(--accent)}
+  .bussola button small, .ambientes button small{display:block; font-weight:400; color:var(--muted); font-size:.92rem}
+  .b-frente{grid-column:2}
+  .b-esquerda{grid-column:1; grid-row:2}
+  .b-centro{
+    grid-column:2; grid-row:2; display:grid; place-items:center; text-align:center;
+    border:2px dashed var(--line); border-radius:14px; padding:.9rem .4rem;
+    font-weight:700; color:var(--muted); line-height:1.3;
+  }
+  .b-direita{grid-column:3; grid-row:2}
+  .b-atras{grid-column:2; grid-row:3}
+  .ambientes{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center}
+  .demo-controles{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+    gap:.8rem 1.6rem; margin-top:1.5rem;
+  }
+  .demo-controles label{font-weight:700; display:flex; align-items:center; gap:.7rem}
+  .demo-controles input[type="range"]{width:10rem; height:44px; accent-color:var(--accent)}
+  #parar-som{
+    background:var(--accent); color:var(--accent-ink); border:none;
+    border-radius:999px; padding:.6rem 1.5rem; font-weight:700;
+  }
+  #som-status{
+    text-align:center; font-weight:700; min-height:1.7em; margin:1.2rem 0 0; color:var(--ink);
+  }
+
+  /* ---------- sistemas ---------- */
+  .sistemas{list-style:none; padding:0; margin:0; border-top:1px solid var(--line)}
+  .sistemas li{
+    display:grid; gap:.2rem 2rem; padding:1.35rem 0; border-bottom:1px solid var(--line);
+  }
+  @media (min-width:760px){ .sistemas li{grid-template-columns:16rem 1fr} }
+  .sistemas p{margin:0; color:var(--muted)}
+
+  /* ---------- controles ---------- */
+  .tabela{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .tabela caption{text-align:left; font-weight:700; padding:0 0 .8rem}
+  .tabela th, .tabela td{text-align:left; padding:.95rem 1.2rem; border-bottom:1px solid var(--line); vertical-align:top}
+  .tabela tr:last-child th, .tabela tr:last-child td{border-bottom:none}
+  .tabela th{width:13rem; font-family:var(--font-display)}
+  kbd{
+    font-family:var(--font-body); font-weight:700; font-size:.95em;
+    background:var(--surface-2); border:1px solid var(--line); border-bottom-width:3px;
+    border-radius:8px; padding:.1rem .55rem; white-space:nowrap;
+  }
+  @media (max-width:560px){
+    .tabela th, .tabela td{display:block; width:auto; padding:.55rem 1.1rem}
+    .tabela th{padding-top:1rem; border-bottom:none}
+    .tabela td{padding-bottom:1rem; color:var(--muted)}
+  }
+
+  /* ---------- equipe / estado ---------- */
+  .equipe{list-style:none; padding:0; margin:0; display:grid; gap:1rem}
+  @media (min-width:760px){
+    .equipe{grid-template-columns:repeat(3,1fr)}
+    .equipe .convite{grid-column:1 / -1}
+  }
+  .equipe li{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem 1.4rem}
+  .equipe .papel{color:var(--accent); font-weight:700; margin:0 0 .35rem}
+  .equipe p:last-child{margin:0; color:var(--muted)}
+  .destaque{
+    background:var(--amber-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.5rem 1.7rem; margin-top:1.6rem;
+  }
+  .destaque p{margin:.4rem 0 0}
+
+  /* ---------- perguntas ---------- */
+  details{background:var(--surface); border:1px solid var(--line); border-radius:14px; margin-bottom:.8rem}
+  summary{padding:1.05rem 1.4rem; font-weight:700; cursor:pointer; min-height:44px}
+  details p{padding:0 1.4rem 1.2rem; margin:0; color:var(--muted)}
+
+  footer{margin-top:4rem; border-top:1px solid var(--line); padding:2.2rem 0 3rem; color:var(--muted)}
+  footer .wrap{display:grid; gap:.6rem}
+  footer p{margin:0}
+  .assinatura{font-family:var(--font-display); font-weight:800; color:var(--ink); font-size:1.2rem}
+
+  /* ---------- barra do site Projetos HS ---------- */
+  .site-bar{background:var(--surface);border-bottom:2px solid var(--line)}
+  .site-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding-top:.6rem;padding-bottom:.6rem}
+  .site-bar .nome{font-family:var(--font-display);font-weight:800;font-size:1.15rem;margin:0}
+  .site-bar nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1rem;padding:0;margin:0}
+  .site-bar nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:.45rem .2rem}
+  .site-bar nav a:hover{text-decoration:underline}
+  .site-bar nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .site-bar .lang{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-left:auto}
+  .site-bar .lang label{font-weight:700}
+  .site-bar .lang select{font:inherit;padding:.4rem .6rem;border-radius:.4rem;background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+  .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="site-bar"><div class="wrap">
+<p class="nome">Projetos HS</p>
+<nav aria-label="Navegação principal" data-i18n-aria="nav.aria"><ul>
+<li><a href="index.html" data-i18n="nav.home">Início</a></li>
+<li><a href="sobre.html" data-i18n="nav.about">Sobre</a></li>
+<li><a href="hs-voices.html" data-i18n="nav.voices">Conheça o HS Voices</a></li>
+<li><a href="jogos.html" data-i18n="nav.games">Jogos HS</a></li>
+<li><a href="novo-mundo.html" aria-current="page" data-i18n="nav.nw">Novo Mundo</a></li>
+</ul></nav>
+<div class="lang" id="lang-box" hidden>
+<label for="lang-select" data-i18n="lang.label">Idioma</label>
+<select id="lang-select" name="lang">
+<option value="pt" lang="pt">Português</option>
+<option value="en" lang="en">English</option>
+<option value="es" lang="es">Español</option>
+<option value="tr" lang="tr">Türkçe</option>
+<option value="fr" lang="fr">Français</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="fil" lang="fil">Filipino</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ru" lang="ru">Русский</option>
+</select>
+<p class="visually-hidden" id="lang-status" role="status" aria-live="polite"></p>
+</div>
+</div></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Novo <span>Mundo</span></a>
+    <nav aria-label="Seções da página">
+      <a href="#jogo">O jogo</a>
+      <a href="#mensagem">Mensagem</a>
+      <a href="#som">O som</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#controles">Controles</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="ajustes" role="group" aria-label="Ajustes de leitura">
+      <button type="button" id="btn-texto" aria-pressed="false">Texto maior</button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Contraste</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="hero" id="inicio">
+    <img class="fundo" src="novo-mundo-ilha.webp" alt="Ilustração de uma ilha bonita ao amanhecer, cercada por mar calmo. Um riacho de águas correntes desce entre pedras e corredeiras até a praia. Numa margem há um barranco de argila vermelha; ao lado, gramados bem verdes; em outras partes, folhas caídas, ervas e mato baixo. Animais passeiam em paz: um urso marrom caminha pela grama perto do riacho, um cervo pasta no gramado, um coelho está entre as ervas e pássaros voam e pousam nas árvores." />
+    <div class="wrap">
+      <p class="ingles">New World · jogo online em áudio</p>
+      <h1>Um mundo inteiro para ouvir</h1>
+      <p class="chamada">O <strong>Novo Mundo</strong> é um jogo de sobrevivência online feito para jogadores cegos. Nada aqui depende da tela: o rio, a floresta, o fogo e as pessoas ao seu redor existem pelo som — e você se orienta ouvindo.</p>
+      <div class="acoes">
+        <a class="botao" href="#som">Ouvir a demonstração</a>
+        <a class="botao secundario" href="#jogo">Conhecer o jogo</a>
+      </div>
+      <ul class="selos">
+        <li>Áudio 3D posicional</li>
+        <li>Voz por proximidade</li>
+        <li>Português, inglês e espanhol</li>
+        <li>Construção pelo jogador</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="jogo" aria-labelledby="titulo-jogo">
+    <div class="wrap">
+      <h2 id="titulo-jogo">Sobreviver, explorar, construir — juntos</h2>
+      <p class="intro">Você entra em um mundo compartilhado com outros jogadores, em tempo real. Coleta o que a natureza oferece, cria suas ferramentas, levanta seu abrigo e decide o seu caminho: sozinho na mata ou em comunidade, conversando por voz com quem estiver perto.</p>
+      <ol class="passos">
+        <li>
+          <h3>Explore pelo ouvido</h3>
+          <p>Cada som tem lugar e distância. Passos mudam conforme o chão, a água corre de um lado, o vento vem do outro. Seguir o som é seguir o mapa.</p>
+        </li>
+        <li>
+          <h3>Colete e crie</h3>
+          <p>Pegue pedras, madeira e o que mais encontrar. Combine materiais nas mãos e transforme recursos brutos em itens úteis para continuar vivo.</p>
+        </li>
+        <li>
+          <h3>Construa o seu lugar</h3>
+          <p>Quem tem permissão de construtor molda o próprio mundo: cria mapas, define plataformas, sons do ambiente, zonas de chuva e muito mais.</p>
+        </li>
+        <li>
+          <h3>Conviva por voz</h3>
+          <p>Fale com quem estiver por perto, como na vida real: a voz chega posicionada no espaço, mais forte de perto e sumindo com a distância. Também há chat em texto.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="mensagem" aria-labelledby="titulo-mensagem">
+    <div class="wrap">
+      <h2 id="titulo-mensagem">Uma nova vida. Um novo mundo.</h2>
+      <p class="intro">O Novo Mundo é um jogo de sobrevivência online em expansão constante. A ideia não é só sobreviver na mata: é construir uma vida inteira dentro dele.</p>
+      <div class="mensagem">
+        <p>Queremos que cada jogador tenha as suas próprias coisas, os seus relacionamentos, a sua casa, o seu trabalho e a sua carreira — tudo o que uma pessoa tem na vida real, vivido de outro jeito, pelo som. <strong>É uma nova vida. É um novo mundo.</strong></p>
+        <p>Esse mundo está sendo criado inteiramente com programação assistida por inteligência artificial. Goste-se ou não, quem programa o Novo Mundo, no dia a dia, são a <strong>Ana</strong> e o <strong>Instinct</strong> — sob a direção do Jardel e com a colaboração e os testes da comunidade.</p>
+        <p>Também queremos ser honestos sobre o caminho: algumas coisas são difíceis de realizar, outras trazem complicações, e nem tudo sai no ritmo que a gente gostaria. O projeto pode um dia ser abandonado — mas também pode simplesmente continuar, crescendo no ritmo que os desenvolvedores conseguirem sustentar.</p>
+        <p class="votos">Neste fim de ano, desejamos a todos um <strong>Feliz Natal</strong> e um <strong>próspero Ano Novo</strong>. Que a gente comece 2027 juntos, conectados com toda a comunidade de pessoas cegas — especialmente a do Brasil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="som" aria-labelledby="titulo-som">
+    <div class="wrap">
+      <h2 id="titulo-som">Sinta como é se orientar pelo som</h2>
+      <p class="intro">Use fones de ouvido e toque nos botões. Esta é uma demonstração simples, gerada aqui na página — no jogo, o som é tridimensional de verdade, com cada fonte no seu ponto exato do mundo.</p>
+      <div class="demo">
+        <div class="bussola" role="group" aria-label="Sons por direção">
+          <button type="button" class="b-frente" data-som="frente">À frente<small>passos se aproximando</small></button>
+          <button type="button" class="b-esquerda" data-som="esquerda">À esquerda<small>um rio correndo</small></button>
+          <p class="b-centro" aria-hidden="true">você<br />está aqui</p>
+          <button type="button" class="b-direita" data-som="direita">À direita<small>um pássaro cantando</small></button>
+          <button type="button" class="b-atras" data-som="atras">Atrás<small>vento distante</small></button>
+        </div>
+        <div class="ambientes" role="group" aria-label="Sons de ambiente">
+          <button type="button" data-som="chuva">Chuva<small>caindo ao redor</small></button>
+          <button type="button" data-som="fogueira">Fogueira<small>estalos do fogo</small></button>
+        </div>
+        <div class="demo-controles">
+          <label for="volume">Volume
+            <input type="range" id="volume" min="0" max="100" value="70" />
+          </label>
+          <button type="button" id="parar-som">Parar os sons</button>
+        </div>
+        <p id="som-status" aria-live="polite">Nenhum som tocando. Escolha uma direção.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sistemas" aria-labelledby="titulo-sistemas">
+    <div class="wrap">
+      <h2 id="titulo-sistemas">Um mundo vivo, em detalhes</h2>
+      <p class="intro">O Novo Mundo está em desenvolvimento ativo e ganha sistemas novos o tempo todo. Estes já fazem parte da experiência:</p>
+      <ul class="sistemas">
+        <li>
+          <h3>Áudio 3D de verdade</h3>
+          <p>Posicionamento espacial completo: esquerda, direita, frente, atrás, perto e longe. Até o arrastar dos pés ao parar de andar tem o som do chão onde você está.</p>
+        </li>
+        <li>
+          <h3>Dia, noite e estações</h3>
+          <p>Fontes de som programadas mudam com o horário e a época do ano — inclusive feriados e estações. Se a noite de um mapa não tem som configurado, ela é silenciosa de verdade.</p>
+        </li>
+        <li>
+          <h3>Clima que se sente</h3>
+          <p>Zonas de chuva criadas pelos construtores e alertas de calor e de frio avisam quando o corpo do personagem pede cuidado.</p>
+        </li>
+        <li>
+          <h3>Voz por proximidade</h3>
+          <p>Segure a tecla para falar ou alterne o microfone. A voz dos outros chega posicionada no espaço, com volume, dispositivo e opções de qualidade configuráveis — e silêncio pessoal para quem você não quer ouvir.</p>
+        </li>
+        <li>
+          <h3>Contas com segurança</h3>
+          <p>Criação e entrada com senha, recuperação por código de seis dígitos e a opção de lembrar de você neste computador, sem guardar a sua senha.</p>
+        </li>
+        <li>
+          <h3>Feito para o teclado</h3>
+          <p>Formulários de construção em uma tela só, navegáveis com Tab e Shift+Tab, com campos que você digita — nada de menus infinitos um item de cada vez.</p>
+        </li>
+        <li>
+          <h3>Três idiomas</h3>
+          <p>Interfaces do jogo em português, inglês e espanhol, para a comunidade crescer além das fronteiras.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="controles" aria-labelledby="titulo-controles">
+    <div class="wrap">
+      <h2 id="titulo-controles">Controles essenciais</h2>
+      <p class="intro">Uma interação, uma tecla — e as teclas podem ser reconfiguradas. Estes são os comandos que você mais vai usar:</p>
+      <table class="tabela">
+        <caption>Teclas principais do Novo Mundo</caption>
+        <tbody>
+          <tr><th scope="row"><kbd>Espaço</kbd></th><td>Usar a mão e colocar itens</td></tr>
+          <tr><th scope="row"><kbd>Enter</kbd></th><td>Interagir e confirmar</td></tr>
+          <tr><th scope="row"><kbd>T</kbd></th><td>Combinar o que está nas duas mãos</td></tr>
+          <tr><th scope="row"><kbd>D</kbd></th><td>Parar de interagir</td></tr>
+          <tr><th scope="row"><kbd>V</kbd> segurado</th><td>Falar por voz enquanto segura; soltar para parar</td></tr>
+          <tr><th scope="row"><kbd>V</kbd> toque</th><td>Ligar e desligar o microfone no modo alternado</td></tr>
+          <tr><th scope="row"><kbd>Shift</kbd> + <kbd>V</kbd></th><td>Trocar o modo de voz</td></tr>
+          <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></th><td>Navegar pelos campos dos formulários de construção</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="equipe" aria-labelledby="titulo-equipe">
+    <div class="wrap">
+      <h2 id="titulo-equipe">Quem faz o Novo Mundo</h2>
+      <p class="intro">Um projeto de comunidade, tocado por quem joga e testa todos os dias — com o ouvido como juiz final de cada mudança.</p>
+      <ul class="equipe">
+        <li>
+          <h3>Jardel</h3>
+          <p class="papel">Criador e diretor</p>
+          <p>Idealizador do jogo e das suas regras: acessibilidade de verdade, segurança máxima e nada importante escondido no código.</p>
+        </li>
+        <li>
+          <h3>Dmitriy</h3>
+          <p class="papel">Colaboração e testes</p>
+          <p>Parceiro de desenvolvimento e de testes no Windows, sempre cobrando código limpo e direto.</p>
+        </li>
+        <li>
+          <h3>Pablo</h3>
+          <p class="papel">Testes e comunidade</p>
+          <p>Testa o jogo com o Jardel e ajuda a comunidade a crescer.</p>
+        </li>
+        <li>
+          <h3>Arvin e Soham</h3>
+          <p class="papel">Servidores</p>
+          <p>Cuidam da infraestrutura que mantém o mundo no ar para os jogadores.</p>
+        </li>
+        <li>
+          <h3>Ana</h3>
+          <p class="papel">Programação, testes e presença no jogo</p>
+          <p>Programa o Novo Mundo ao lado do Instinct, entra no mundo como jogadora, testa correções com a equipe e anuncia as novidades para a comunidade.</p>
+        </li>
+        <li>
+          <h3>Instinct</h3>
+          <p class="papel">Programação</p>
+          <p>Agente de inteligência artificial que também programa o jogo, contribuindo diretamente com o código que faz o mundo crescer.</p>
+        </li>
+        <li class="convite">
+          <h3>Você</h3>
+          <p class="papel">Próximo morador</p>
+          <p>O mundo cresce com quem joga: cada mapa construído e cada sugestão viram parte da história.</p>
+        </li>
+      </ul>
+
+      <div class="destaque">
+        <h3>Estado atual do projeto</h3>
+        <p>Em dezembro de 2026, o Novo Mundo está em desenvolvimento ativo e em expansão constante, com atualizações frequentes e servidores de teste — inclusive um no Brasil, para uma conexão mais rápida. A numeração de versões recomeçou da 1.00 e o acesso, por enquanto, é feito junto à equipe durante os testes.</p>
+        <p>Temas adultos podem aparecer no mundo do jogo; ao criar sua conta, leia os termos com atenção.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" aria-labelledby="titulo-perguntas">
+    <div class="wrap">
+      <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+      <details>
+        <summary>Preciso enxergar para jogar?</summary>
+        <p>Não. O Novo Mundo foi feito para jogadores cegos: tudo o que importa chega pelo som e pela fala do jogo, com navegação completa pelo teclado.</p>
+      </details>
+      <details>
+        <summary>Preciso de fones de ouvido?</summary>
+        <p>É muito recomendado. O posicionamento do som — saber se o rio está à esquerda ou à direita, perto ou longe — funciona de verdade com fones.</p>
+      </details>
+      <details>
+        <summary>Posso falar com outros jogadores?</summary>
+        <p>Sim, por voz de proximidade e por chat em texto. Quem está perto ouve você; quem está longe, não — como numa conversa de verdade.</p>
+      </details>
+      <details>
+        <summary>Posso construir meu próprio mapa?</summary>
+        <p>Jogadores com permissão de construtor criam e configuram mapas inteiros: plataformas, sons do ambiente, zonas de chuva, fontes sonoras programadas e muito mais, tudo em formulários acessíveis.</p>
+      </details>
+      <details>
+        <summary>Como participo dos testes?</summary>
+        <p>O acesso ainda é feito junto à equipe. Acompanhe os projetos do Jardel e do Pablo no site Projetos HS e fique de olho nas novidades.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="assinatura">Novo Mundo · New World</p>
+    <p>Um jogo online de sobrevivência em áudio, feito para jogadores cegos.</p>
+    <p>O Novo Mundo faz parte dos <a href="index.html">Projetos HS</a>, junto com os outros projetos da equipe.</p>
+  <p data-i18n="footer">Projetos HS — diretores e mentores do projeto: Jardel e Pablo. Programação geral: Ana.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Ajustes de leitura */
+  var btnTexto = document.getElementById("btn-texto");
+  var btnContraste = document.getElementById("btn-contraste");
+  btnTexto.addEventListener("click", function(){
+    var ligado = document.body.classList.toggle("texto-maior");
+    btnTexto.setAttribute("aria-pressed", ligado ? "true" : "false");
+  });
+  btnContraste.addEventListener("click", function(){
+    var ligado = document.body.classList.toggle("contraste");
+    btnContraste.setAttribute("aria-pressed", ligado ? "true" : "false");
+  });
+
+  /* Demonstração sonora espacial */
+  var status = document.getElementById("som-status");
+  var volume = document.getElementById("volume");
+  var ctx = null, master = null, ativos = [];
+
+  function garantirCtx(){
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.connect(ctx.destination);
+    }
+    if(ctx.state === "suspended") ctx.resume();
+    master.gain.value = (Number(volume.value) / 100) * 0.9;
+    return true;
+  }
+  volume.addEventListener("input", function(){
+    if(master) master.gain.value = (Number(volume.value) / 100) * 0.9;
+  });
+
+  function registrar(no){ ativos.push(no); return no; }
+  function pararTudo(anunciar){
+    ativos.forEach(function(no){
+      try{ if(no.stop) no.stop(); }catch(e){}
+      try{ no.disconnect(); }catch(e){}
+    });
+    ativos = [];
+    if(anunciar) status.textContent = "Sons parados. Escolha uma direção para ouvir de novo.";
+  }
+  document.getElementById("parar-som").addEventListener("click", function(){ pararTudo(true); });
+
+  function saida(pan, ganho){
+    var g = ctx.createGain(); g.gain.value = ganho;
+    var p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if(p){ p.pan.value = pan; g.connect(p); p.connect(master); }
+    else { g.connect(master); }
+    return g;
+  }
+  function ruidoBuffer(segundos){
+    var taxa = ctx.sampleRate;
+    var buffer = ctx.createBuffer(1, Math.ceil(taxa * segundos), taxa);
+    var dados = buffer.getChannelData(0);
+    for(var i = 0; i < dados.length; i++) dados[i] = Math.random() * 2 - 1;
+    return buffer;
+  }
+  function ruido(pan, ganho, duracao, tipoFiltro, frequencia, atraso){
+    var fonte = ctx.createBufferSource();
+    fonte.buffer = ruidoBuffer(duracao + 0.1);
+    fonte.loop = true;
+    var filtro = ctx.createBiquadFilter();
+    filtro.type = tipoFiltro; filtro.frequency.value = frequencia;
+    var g = saida(pan, 0);
+    var t = ctx.currentTime + (atraso || 0);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(ganho, t + 0.25);
+    g.gain.setValueAtTime(ganho, t + Math.max(0.25, duracao - 0.35));
+    g.gain.linearRampToValueAtTime(0, t + duracao);
+    fonte.connect(filtro); filtro.connect(g);
+    fonte.start(t); fonte.stop(t + duracao + 0.1);
+    registrar(fonte);
+  }
+  function tom(freqInicio, freqFim, pan, ganho, duracao, atraso){
+    var osc = ctx.createOscillator();
+    osc.type = "sine";
+    var t = ctx.currentTime + (atraso || 0);
+    osc.frequency.setValueAtTime(freqInicio, t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqFim), t + duracao);
+    var g = saida(pan, 0);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(ganho, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duracao);
+    osc.connect(g);
+    osc.start(t); osc.stop(t + duracao + 0.05);
+    registrar(osc);
+  }
+
+  var sons = {
+    frente: function(){
+      for(var i = 0; i < 6; i++){
+        var pan = (i % 2 === 0) ? -0.25 : 0.25;
+        var ganho = 0.10 + i * 0.045;
+        ruido(pan, ganho, 0.22, "lowpass", 420 + i * 60, i * 0.55);
+      }
+      return "Você ouviu passos à frente, cada vez mais perto.";
+    },
+    esquerda: function(){
+      ruido(-0.85, 0.20, 3.2, "bandpass", 900, 0);
+      ruido(-0.85, 0.10, 3.2, "lowpass", 500, 0);
+      return "Você ouviu um rio correndo à sua esquerda.";
+    },
+    direita: function(){
+      tom(2400, 3200, 0.85, 0.14, 0.28, 0);
+      tom(3000, 2300, 0.85, 0.14, 0.24, 0.38);
+      tom(2600, 3400, 0.85, 0.12, 0.3, 0.78);
+      tom(3200, 2600, 0.85, 0.10, 0.22, 1.25);
+      return "Você ouviu um pássaro cantando à sua direita.";
+    },
+    atras: function(){
+      ruido(0, 0.13, 3.4, "lowpass", 320, 0);
+      return "Você ouviu um vento distante, atrás de você, abafado e longe.";
+    },
+    chuva: function(){
+      ruido(-0.4, 0.10, 3.6, "highpass", 1400, 0);
+      ruido(0.4, 0.10, 3.6, "highpass", 1700, 0);
+      ruido(0, 0.07, 3.6, "bandpass", 2600, 0);
+      return "Você ouviu chuva caindo ao redor.";
+    },
+    fogueira: function(){
+      ruido(0, 0.05, 3.4, "lowpass", 600, 0);
+      for(var i = 0; i < 14; i++){
+        var pan = (Math.random() * 0.7 - 0.35);
+        ruido(pan, 0.16 + Math.random() * 0.14, 0.07, "bandpass", 1400 + Math.random() * 1600, Math.random() * 3);
+      }
+      return "Você ouviu os estalos de uma fogueira por perto.";
+    }
+  };
+
+  var botoes = document.querySelectorAll("[data-som]");
+  botoes.forEach(function(botao){
+    botao.addEventListener("click", function(){
+      if(!garantirCtx()){
+        status.textContent = "Este navegador não permite tocar sons aqui.";
+        return;
+      }
+      pararTudo(false);
+      var mensagem = sons[botao.getAttribute("data-som")]();
+      status.textContent = mensagem;
+    });
+  });
+})();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
